@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Registrar Saída — AcademiaPro{% endblock %}
+{% block page_title %}Registrar saída{% endblock %}
+{% block nav_acesso %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-5">
+    <div class="card p-4 text-center">
+      <i class="bi bi-door-closed-fill text-danger fs-1 mb-3"></i>
+      <h2 class="h5 fw-bold">Confirmar saída</h2>
+      <p class="text-muted">
+        Registrar saída de <strong>{{ object.aluno.nome }}</strong>?<br>
+        <small>Entrada: {{ object.entrada|date:"d/m/Y H:i" }}</small>
+      </p>
+      <form method="post" class="d-flex gap-2 justify-content-center mt-3">
+        {% csrf_token %}
+        <a href="{% url 'acesso:lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-danger">
+          <i class="bi bi-check-lg me-1"></i> Confirmar saída
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

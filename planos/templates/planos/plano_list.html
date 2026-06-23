@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Planos — AcademiaPro{% endblock %}
+{% block page_title %}Planos{% endblock %}
+{% block nav_planos %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'planos:matricula_nova' %}" class="btn btn-danger btn-sm">
+    <i class="bi bi-plus-lg me-1"></i> Nova matrícula
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  {% for plano in planos %}
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card h-100 p-4">
+      <h2 class="h5 fw-bold mb-1">{{ plano.nome }}</h2>
+      <p class="text-muted small mb-3">{{ plano.descricao|default:"" }}</p>
+      <div class="d-flex align-items-end gap-1 mb-3">
+        <span class="fs-3 fw-bold text-danger">R$ {{ plano.valor }}</span>
+        <span class="text-muted small mb-1">/ mês</span>
+      </div>
+      <p class="text-muted small"><i class="bi bi-clock me-1"></i>{{ plano.duracao_meses }} meses</p>
+      <div class="mt-auto">
+        <a href="{% url 'planos:matricula_nova' %}?plano={{ plano.pk }}" class="btn btn-danger w-100">
+          Matricular aluno
+        </a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12">
+    <div class="card p-5 text-center text-muted">
+      <i class="bi bi-card-checklist fs-1 mb-2"></i>
+      <p>Nenhum plano cadastrado.</p>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}Avaliação — {{ avaliacao.aluno.nome }} — AcademiaPro{% endblock %}
+{% block page_title %}Avaliação Física{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'alunos:detalhe' avaliacao.aluno.pk %}" class="btn btn-outline-secondary btn-sm">
+    <i class="bi bi-arrow-left me-1"></i> Voltar
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-lg-8">
+    <div class="card p-4">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="h5 fw-bold mb-0">{{ avaliacao.aluno.nome }}</h2>
+          <small class="text-muted">{{ avaliacao.data|date:"d/m/Y" }} — {{ avaliacao.instrutor.get_full_name|default:"" }}</small>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="card bg-danger text-white text-center p-3">
+            <div class="fs-4 fw-bold">{{ avaliacao.peso }} kg</div>
+            <div class="small">Peso</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card bg-danger text-white text-center p-3">
+            <div class="fs-4 fw-bold">{{ avaliacao.altura }} m</div>
+            <div class="small">Altura</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card bg-dark text-white text-center p-3">
+            <div class="fs-4 fw-bold">{{ avaliacao.imc }}</div>
+            <div class="small">IMC</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="card bg-secondary text-white text-center p-3">
+            <div class="fs-4 fw-bold">{{ avaliacao.percentual_gordura|default:"—" }}%</div>
+            <div class="small">% Gordura</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="h6 fw-bold text-muted text-uppercase mb-3">Composição Corporal</h3>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+          <div class="bg-light rounded p-3 text-center">
+            <div class="fw-semibold">{{ avaliacao.massa_muscular|default:"—" }} kg</div>
+            <div class="text-muted small">Massa muscular</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="bg-light rounded p-3 text-center">
+            <div class="fw-semibold">{{ avaliacao.circunferencia_cintura|default:"—" }} cm</div>
+            <div class="text-muted small">Cintura</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-4">
+          <div class="bg-light rounded p-3 text-center">
+            <div class="fw-semibold">{{ avaliacao.circunferencia_quadril|default:"—" }} cm</div>
+            <div class="text-muted small">Quadril</div>
+          </div>
+        </div>
+      </div>
+
+      {% if avaliacao.observacoes %}
+        <h3 class="h6 fw-bold text-muted text-uppercase mb-2">Observações</h3>
+        <p class="text-muted">{{ avaliacao.observacoes }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

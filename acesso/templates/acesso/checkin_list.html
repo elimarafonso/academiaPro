@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Controle de Acesso — AcademiaPro{% endblock %}
+{% block page_title %}Controle de Acesso{% endblock %}
+{% block nav_acesso %}active{% endblock %}
+
+{% block topbar_actions %}
+  <a href="{% url 'acesso:entrada' %}" class="btn btn-danger btn-sm">
+    <i class="bi bi-door-open me-1"></i> Registrar entrada
+  </a>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Aluno</th>
+          <th>Entrada</th>
+          <th>Saída</th>
+          <th>Duração</th>
+          <th>Registrado por</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in checkins %}
+        <tr>
+          <td class="fw-semibold">{{ c.aluno.nome }}</td>
+          <td>{{ c.entrada|date:"d/m/Y H:i" }}</td>
+          <td>{{ c.saida|date:"d/m/Y H:i"|default:"—" }}</td>
+          <td>
+            {% if c.duracao %}
+              {{ c.duracao }}
+            {% elif not c.saida %}
+              <span class="badge bg-success">No local</span>
+            {% else %}—{% endif %}
+          </td>
+          <td class="text-muted small">{{ c.registrado_por.get_full_name|default:"—" }}</td>
+          <td>
+            {% if not c.saida %}
+              <a href="{% url 'acesso:saida' c.pk %}" class="btn btn-sm btn-outline-danger">
+                <i class="bi bi-door-closed me-1"></i>Saída
+              </a>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            <i class="bi bi-door-open fs-2 d-block mb-2"></i>
+            Nenhum registro de acesso.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if is_paginated %}
+<nav class="mt-3" aria-label="Paginação">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Anterior</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Próxima</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}

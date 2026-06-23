@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Nova Matrícula — AcademiaPro{% endblock %}
+{% block page_title %}Nova matrícula{% endblock %}
+{% block nav_planos %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-8 col-lg-6">
+    <div class="card p-4">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label fw-semibold">
+              {{ field.label }}{% if field.field.required %} <span class="text-danger">*</span>{% endif %}
+            </label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors.0 }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <div class="alert alert-info small">
+          <i class="bi bi-info-circle me-1"></i>
+          As parcelas de pagamento serão geradas automaticamente com base na duração do plano.
+        </div>
+        <div class="d-flex gap-2 justify-content-end mt-3">
+          <a href="{% url 'alunos:lista' %}" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-check-lg me-1"></i> Confirmar matrícula
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

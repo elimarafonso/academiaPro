@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ambiente virtual
+venv/
+env/
+myenv/
+.venv/
+
+# VSCode
+.vscode/
+
+# PyCharm
+.idea/
+
+# Banco SQLite
+db.sqlite3
+
+# Logs
+*.log
+
+# Variáveis de ambiente
+.env
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Django
+media/
+staticfiles/
+
+# Migrations compiladas
+*.pyc
+
+# Coverage
+htmlcov/
+.coverage
+
+# Distribuição
+build/
+dist/
+*.egg-info/
+
+# Windows
+desktop.ini

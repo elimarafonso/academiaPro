@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}Matrícula — AcademiaPro{% endblock %}
+{% block page_title %}Matrícula — {{ matricula.aluno.nome }}{% endblock %}
+{% block nav_planos %}active{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card p-4">
+      <h2 class="h6 fw-bold text-muted text-uppercase mb-3">Resumo</h2>
+      <ul class="list-unstyled small">
+        <li class="mb-2"><span class="text-muted">Aluno:</span> <strong>{{ matricula.aluno.nome }}</strong></li>
+        <li class="mb-2"><span class="text-muted">Plano:</span> <strong>{{ matricula.plano.nome }}</strong></li>
+        <li class="mb-2"><span class="text-muted">Valor mensal:</span> <strong>R$ {{ matricula.plano.valor }}</strong></li>
+        <li class="mb-2"><span class="text-muted">Início:</span> <strong>{{ matricula.data_inicio|date:"d/m/Y" }}</strong></li>
+        <li class="mb-2"><span class="text-muted">Fim:</span> <strong>{{ matricula.data_fim|date:"d/m/Y" }}</strong></li>
+        <li><span class="text-muted">Status:</span>
+          <span class="badge bg-{% if matricula.status == 'ativa' %}success{% else %}secondary{% endif %}">
+            {{ matricula.get_status_display }}
+          </span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <div class="card">
+      <div class="card-header fw-semibold">
+        <i class="bi bi-cash-stack me-2"></i>Pagamentos
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0 small">
+          <thead class="table-light">
+            <tr>
+              <th>Vencimento</th>
+              <th>Valor</th>
+              <th>Status</th>
+              <th>Forma</th>
+              <th>Pago em</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in matricula.pagamentos.all %}
+            <tr>
+              <td>{{ p.vencimento|date:"d/m/Y" }}</td>
+              <td>R$ {{ p.valor }}</td>
+              <td>
+                <span class="badge bg-{% if p.status == 'pago' %}success{% elif p.status == 'atrasado' %}danger{% else %}warning text-dark{% endif %}">
+                  {{ p.get_status_display }}
+                </span>
+              </td>
+              <td>{{ p.get_forma_pagamento_display|default:"—" }}</td>
+              <td>{{ p.data_pagamento|date:"d/m/Y"|default:"—" }}</td>
+              <td>
+                <a href="{% url 'planos:pagamento_editar' p.pk %}" class="btn btn-sm btn-outline-secondary" aria-label="Editar pagamento">
+                  <i class="bi bi-pencil"></i>
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

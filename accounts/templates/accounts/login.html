@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Login — AcademiaPro{% endblock %}
+
+{% block auth_content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-dark">
+  <div class="card p-4" style="width: 100%; max-width: 400px;">
+    <div class="text-center mb-4">
+      <i class="bi bi-lightning-charge-fill text-danger" style="font-size: 2.5rem;"></i>
+      <h1 class="h4 fw-bold mt-2">AcademiaPro</h1>
+      <p class="text-muted small">Sistema de gestão de academias</p>
+    </div>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="mb-3">
+        <label for="id_username" class="form-label fw-semibold">Usuário</label>
+        <input type="text" name="username" id="id_username" class="form-control form-control-lg"
+               autocomplete="username" autofocus required>
+      </div>
+      <div class="mb-4">
+        <label for="id_password" class="form-label fw-semibold">Senha</label>
+        <input type="password" name="password" id="id_password" class="form-control form-control-lg"
+               autocomplete="current-password" required>
+      </div>
+      {% if form.errors %}
+        <div class="alert alert-danger" role="alert">
+          Usuário ou senha inválidos.
+        </div>
+      {% endif %}
+      <button type="submit" class="btn btn-danger btn-lg w-100 fw-semibold">
+        <i class="bi bi-box-arrow-in-right me-1"></i> Entrar
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

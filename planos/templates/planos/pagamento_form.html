@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Registrar Pagamento — AcademiaPro{% endblock %}
+{% block page_title %}Registrar pagamento{% endblock %}
+{% block nav_planos %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6">
+    <div class="card p-4">
+      <div class="mb-4 p-3 bg-light rounded small">
+        <p class="mb-1"><strong>Aluno:</strong> {{ object.matricula.aluno.nome }}</p>
+        <p class="mb-1"><strong>Vencimento:</strong> {{ object.vencimento|date:"d/m/Y" }}</p>
+        <p class="mb-0"><strong>Valor:</strong> R$ {{ object.valor }}</p>
+      </div>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label fw-semibold">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors.0 }}</div>{% endif %}
+          </div>
+        {% endfor %}
+        <div class="d-flex gap-2 justify-content-end mt-3">
+          <a href="{% url 'planos:matricula' object.matricula.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+          <button type="submit" class="btn btn-danger">
+            <i class="bi bi-check-lg me-1"></i> Confirmar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

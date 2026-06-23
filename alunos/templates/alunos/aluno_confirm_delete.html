@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Excluir Aluno — AcademiaPro{% endblock %}
+{% block page_title %}Excluir aluno{% endblock %}
+{% block nav_alunos %}active{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6">
+    <div class="card p-4 text-center">
+      <i class="bi bi-exclamation-triangle-fill text-warning fs-1 mb-3"></i>
+      <h2 class="h5 fw-bold">Confirmar exclusão</h2>
+      <p class="text-muted">Tem certeza que deseja excluir o aluno <strong>{{ object.nome }}</strong>? Esta ação não pode ser desfeita.</p>
+      <form method="post" class="d-flex gap-2 justify-content-center mt-3">
+        {% csrf_token %}
+        <a href="{% url 'alunos:detalhe' object.pk %}" class="btn btn-outline-secondary">Cancelar</a>
+        <button type="submit" class="btn btn-danger">
+          <i class="bi bi-trash me-1"></i> Excluir
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}
