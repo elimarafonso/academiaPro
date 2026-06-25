@@ -1,0 +1,280 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — AcademiaPro{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block topbar_actions %}
+  <span class="text-muted small">{{ hoje|date:"l, d \d\e F \d\e Y" }}</span>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  .stat-card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 4px 16px rgba(0,0,0,.07);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.12);
+  }
+  .stat-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .stat-value { font-size: 2rem; font-weight: 700; line-height: 1; }
+  .stat-label { font-size: .8rem; color: #6c757d; text-transform: uppercase; letter-spacing: .05em; }
+
+  .section-title {
+    font-size: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #9ba3b0;
+    margin-bottom: .75rem;
+  }
+  .aula-card {
+    border-radius: 14px;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,.06);
+  }
+  .aula-hora {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .checkin-row td { vertical-align: middle; }
+  .avatar-sm {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .avatar-placeholder {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #e94560, #c73652);
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 700; font-size: .8rem;
+  }
+  .progress-bar-thin { height: 6px; border-radius: 4px; }
+  .badge-pill { border-radius: 20px; font-weight: 500; }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- ── KPI cards ─────────────────────────────────────────────── -->
+<div class="row g-3 mb-4">
+
+  <!-- Alunos ativos -->
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-start gap-3">
+        <div class="stat-icon bg-primary bg-opacity-10 text-primary">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div>
+          <div class="stat-value text-primary">{{ total_alunos }}</div>
+          <div class="stat-label">Alunos ativos</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Check-ins hoje -->
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-start gap-3">
+        <div class="stat-icon bg-success bg-opacity-10 text-success">
+          <i class="bi bi-door-open-fill"></i>
+        </div>
+        <div>
+          <div class="stat-value text-success">{{ total_checkins_hoje }}</div>
+          <div class="stat-label">Check-ins hoje</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matrículas ativas -->
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-start gap-3">
+        <div class="stat-icon bg-warning bg-opacity-10 text-warning">
+          <i class="bi bi-card-checklist"></i>
+        </div>
+        <div>
+          <div class="stat-value text-warning">{{ matriculas_ativas }}</div>
+          <div class="stat-label">Matrículas ativas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagamentos pendentes -->
+  <div class="col-6 col-lg-3">
+    <div class="card stat-card p-3">
+      <div class="d-flex align-items-start gap-3">
+        <div class="stat-icon bg-danger bg-opacity-10 text-danger">
+          <i class="bi bi-exclamation-circle-fill"></i>
+        </div>
+        <div>
+          <div class="stat-value text-danger">{{ pagamentos_pendentes }}</div>
+          <div class="stat-label">Pag. pendentes
+            {% if pagamentos_atrasados %}
+              <span class="badge bg-danger badge-pill ms-1">{{ pagamentos_atrasados }} atrasado{{ pagamentos_atrasados|pluralize }}</span>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Main grid ─────────────────────────────────────────────── -->
+<div class="row g-4">
+
+  <!-- Check-ins de hoje -->
+  <div class="col-12 col-xl-7">
+    <div class="card p-3" style="border-radius:16px; border:none; box-shadow:0 4px 16px rgba(0,0,0,.07);">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <p class="section-title mb-0">
+          <i class="bi bi-door-open-fill me-1 text-success"></i> Check-ins de hoje
+        </p>
+        <a href="{% url 'acesso:lista' %}" class="btn btn-sm btn-outline-secondary" style="border-radius:8px;">
+          Ver todos <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      {% if checkins_hoje %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Aluno</th>
+                <th>Entrada</th>
+                <th>Saída</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for ci in checkins_hoje %}
+              <tr class="checkin-row">
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    {% if ci.aluno.foto %}
+                      <img src="{{ ci.aluno.foto.url }}" class="avatar-sm" alt="{{ ci.aluno.nome }}">
+                    {% else %}
+                      <span class="avatar-placeholder">{{ ci.aluno.nome|first|upper }}</span>
+                    {% endif %}
+                    <span class="fw-semibold">{{ ci.aluno.nome }}</span>
+                  </div>
+                </td>
+                <td>{{ ci.entrada|time:"H:i" }}</td>
+                <td>{{ ci.saida|time:"H:i"|default:"—" }}</td>
+                <td>
+                  {% if ci.saida %}
+                    <span class="badge bg-secondary badge-pill">Saiu</span>
+                  {% else %}
+                    <span class="badge bg-success badge-pill">
+                      <i class="bi bi-circle-fill" style="font-size:.5rem;"></i> Na academia
+                    </span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-door-closed display-4 d-block mb-2 opacity-25"></i>
+          <p class="mb-0">Nenhum check-in registrado hoje</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Aulas de hoje -->
+  <div class="col-12 col-xl-5">
+    <div class="card p-3" style="border-radius:16px; border:none; box-shadow:0 4px 16px rgba(0,0,0,.07);">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <p class="section-title mb-0">
+          <i class="bi bi-calendar3 me-1 text-primary"></i> Aulas de hoje
+        </p>
+        <a href="{% url 'aulas:lista' %}" class="btn btn-sm btn-outline-secondary" style="border-radius:8px;">
+          Ver todas <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+
+      {% if aulas_hoje %}
+        <div class="d-flex flex-column gap-3">
+          {% for aula in aulas_hoje %}
+          <div class="aula-card p-3 bg-light d-flex align-items-center gap-3">
+            <div class="text-center" style="min-width:56px;">
+              <div class="aula-hora">{{ aula.horario_inicio|time:"H:i" }}</div>
+              <div class="text-muted" style="font-size:.7rem;">{{ aula.horario_fim|time:"H:i" }}</div>
+            </div>
+            <div class="vr"></div>
+            <div class="flex-grow-1">
+              <div class="fw-semibold">{{ aula.modalidade.nome }}</div>
+              <div class="text-muted small">
+                <i class="bi bi-person-fill"></i>
+                {{ aula.instrutor.get_full_name|default:aula.instrutor.username|default:"Sem instrutor" }}
+              </div>
+            </div>
+            <div class="text-end">
+              <span class="badge bg-primary bg-opacity-10 text-primary badge-pill">
+                <i class="bi bi-people"></i> {{ aula.vagas_disponiveis }} vagas
+              </span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="text-center py-5 text-muted">
+          <i class="bi bi-calendar-x display-4 d-block mb-2 opacity-25"></i>
+          <p class="mb-0">Sem aulas programadas para hoje</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Atalhos rápidos ───────────────────────────────────────── -->
+<div class="mt-4">
+  <p class="section-title"><i class="bi bi-lightning-charge me-1"></i> Ações rápidas</p>
+  <div class="row g-2">
+    <div class="col-6 col-md-3">
+      <a href="{% url 'alunos:novo' %}" class="card p-3 text-decoration-none text-center" style="border-radius:14px; border:2px dashed #dee2e6; box-shadow:none; transition:.15s;" onmouseover="this.style.borderColor='#e94560'" onmouseout="this.style.borderColor='#dee2e6'">
+        <i class="bi bi-person-plus-fill fs-3 text-primary mb-1"></i>
+        <div class="fw-semibold small text-dark">Novo aluno</div>
+      </a>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="{% url 'acesso:entrada' %}" class="card p-3 text-decoration-none text-center" style="border-radius:14px; border:2px dashed #dee2e6; box-shadow:none; transition:.15s;" onmouseover="this.style.borderColor='#e94560'" onmouseout="this.style.borderColor='#dee2e6'">
+        <i class="bi bi-door-open-fill fs-3 text-success mb-1"></i>
+        <div class="fw-semibold small text-dark">Registrar acesso</div>
+      </a>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="{% url 'planos:matricula_nova' %}" class="card p-3 text-decoration-none text-center" style="border-radius:14px; border:2px dashed #dee2e6; box-shadow:none; transition:.15s;" onmouseover="this.style.borderColor='#e94560'" onmouseout="this.style.borderColor='#dee2e6'">
+        <i class="bi bi-card-checklist fs-3 text-warning mb-1"></i>
+        <div class="fw-semibold small text-dark">Nova matrícula</div>
+      </a>
+    </div>
+    <div class="col-6 col-md-3">
+      <a href="{% url 'treinos:ficha_nova' %}" class="card p-3 text-decoration-none text-center" style="border-radius:14px; border:2px dashed #dee2e6; box-shadow:none; transition:.15s;" onmouseover="this.style.borderColor='#e94560'" onmouseout="this.style.borderColor='#dee2e6'">
+        <i class="bi bi-activity fs-3 text-danger mb-1"></i>
+        <div class="fw-semibold small text-dark">Nova ficha</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

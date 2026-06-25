@@ -31,6 +31,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    "jazzmin",
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -74,6 +75,22 @@ TEMPLATES = [
     },
 ]
 
+JAZZMIN_SETTINGS = {
+    "site_title": "Academia PRO",
+    "site_header": "academiaPRO",
+    "site_brand": "GymManager",
+    "welcome_sign": "Bem-vindo ao sistema",
+    "copyright": "Elimar Afonso",
+
+    "show_sidebar": True,
+    "navigation_expanded": True,
+
+    "icons": {
+        "auth.User": "fas fa-user",
+        "alunos.Aluno": "fas fa-users",
+        "planos.Plano": "fas fa-dumbbell",
+    }
+}
 WSGI_APPLICATION = 'core.wsgi.application'
 
 
